@@ -3,108 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CVora - منشئ السيرة الذاتية</title>
+<title>CVora - AI Resume Builder</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#0b1020;
+color:white;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #0b1020;
-    color: white;
+header{
+background:#11182b;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
 
-header {
-    background: #11182b;
-    padding: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.logo{
+font-size:27px;
+font-weight:bold;
+color:#9485ff;
 }
 
-.logo {
-    color: #8b7cff;
-    font-size: 27px;
-    font-weight: bold;
+.container{
+max-width:1100px;
+margin:auto;
+padding:25px 15px;
 }
 
-.container {
-    max-width: 750px;
-    margin: auto;
-    padding: 20px;
+h1{text-align:center;color:#a99cff}
+
+.panel{
+background:#151e32;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
 }
 
-h1 {
-    text-align: center;
-    color: #a99cff;
+h2{
+color:#a99cff;
+border-bottom:1px solid #39435b;
+padding-bottom:10px;
 }
 
-h2 {
-    color: #a99cff;
-    border-bottom: 1px solid #303b55;
-    padding-bottom: 10px;
+label{
+display:block;
+margin-top:15px;
 }
 
-label {
-    display: block;
-    margin-top: 15px;
+input,textarea{
+width:100%;
+padding:12px;
+margin-top:7px;
+border-radius:7px;
+border:1px solid #39435b;
+background:#0b1020;
+color:white;
+font-size:15px;
 }
 
-input, textarea {
-    width: 100%;
-    padding: 13px;
-    margin-top: 7px;
-    border-radius: 8px;
-    border: 1px solid #303b55;
-    background: #151e32;
-    color: white;
-    font-size: 16px;
+textarea{min-height:85px}
+
+button{
+background:#7865f5;
+color:white;
+border:0;
+padding:13px 20px;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+margin:5px;
 }
 
-textarea {
-    min-height: 90px;
+button:hover{opacity:.85}
+
+.templates{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+gap:10px;
 }
 
-button {
-    background: #7865f5;
-    color: white;
-    border: none;
-    padding: 15px;
-    width: 100%;
-    border-radius: 9px;
-    margin-top: 20px;
-    font-size: 17px;
+.template{
+background:#252f48;
+padding:17px 5px;
+text-align:center;
+border:2px solid transparent;
+border-radius:9px;
 }
 
-#preview {
-    background: white;
-    color: #222;
-    padding: 25px;
-    margin-top: 25px;
-    border-radius: 8px;
-    min-height: 250px;
+.template.active{border-color:#9485ff}
+
+#preview{
+background:white;
+color:#222;
+margin-top:25px;
+min-height:500px;
+border-radius:5px;
+overflow:hidden;
 }
 
-#preview h2 {
-    color: #5145a5;
+.resume{
+background:white;
+color:#222;
+min-height:500px;
+padding:35px;
+font-family:Arial,sans-serif;
 }
 
-@media print {
-    body {
-        background: white;
-    }
+.resume h1{
+color:#273653;
+text-align:inherit;
+font-size:28px;
+margin-bottom:8px;
+}
 
-    header, .form, .no-print {
-        display: none;
-    }
+.resume h2{
+color:#455b82;
+font-size:17px;
+border-bottom:1px solid #ddd;
+margin-top:25px;
+padding-bottom:7px;
+}
 
-    #preview {
-        margin: 0;
-        border-radius: 0;
-    }
+.resume p{
+white-space:pre-line;
+line-height:1.7;
+}
+
+.resume .contact{
+color:#666;
+font-size:13px;
+}
+
+.modern{
+border-top:12px solid #7865f5;
+}
+
+.professional{
+border-right:12px solid #263b59;
+}
+
+.minimal{
+padding:55px;
+}
+
+.creative{
+border-top:15px solid #d28a52;
+}
+
+.creative h1{color:#a75e32}
+
+.classic h1{
+color:#222;
+border-bottom:2px solid #444;
+padding-bottom:12px;
+}
+
+footer{
+text-align:center;
+padding:25px;
+color:#8992a8;
+}
+
+@media print{
+body{background:white}
+header,.editor,.no-print,footer{display:none!important}
+.container{padding:0;margin:0}
+#preview{margin:0;border:0}
+.resume{min-height:100vh}
 }
 </style>
 </head>
@@ -112,122 +182,264 @@ button {
 <body>
 
 <header>
-    <div class="logo">CVora</div>
-    <div>منشئ السيرة الذاتية</div>
+<div class="logo">CVora</div>
+<div>Resume Builder</div>
 </header>
 
 <div class="container">
 
-<h1>أنشئ سيرتك الذاتية</h1>
+<h1 id="mainTitle">أنشئ سيرتك الذاتية باحترافية</h1>
 
-<div class="form">
+<div class="editor">
 
-<h2>المعلومات الشخصية</h2>
+<div class="panel">
+<h2 id="languageTitle">لغة السيرة الذاتية</h2>
+<button onclick="setLanguage('ar')">العربية</button>
+<button onclick="setLanguage('en')">English</button>
+</div>
 
-<label>الاسم الكامل</label>
-<input id="name" placeholder="أدخل اسمك">
+<div class="panel">
+<h2 id="personalTitle">المعلومات الشخصية</h2>
 
-<label>البريد الإلكتروني</label>
+<label id="nameLabel">الاسم الكامل</label>
+<input id="name" placeholder="اسمك الكامل">
+
+<label id="emailLabel">البريد الإلكتروني</label>
 <input id="email" placeholder="example@email.com">
 
-<label>رقم الهاتف</label>
-<input id="phone" placeholder="رقم الهاتف">
+<label id="phoneLabel">رقم الهاتف</label>
+<input id="phone">
 
-<label>المدينة والدولة</label>
-<input id="location" placeholder="مثلاً: دمشق، سوريا">
+<label id="locationLabel">المدينة والدولة</label>
+<input id="location">
 
-<h2>النبذة الشخصية</h2>
+<label id="jobLabel">المسمى الوظيفي</label>
+<input id="job">
 
-<textarea id="summary" placeholder="اكتب نبذة مختصرة عن نفسك"></textarea>
+<h2 id="summaryTitle">النبذة الشخصية</h2>
+<textarea id="summary"></textarea>
 
-<h2>التعليم</h2>
+<h2 id="educationTitle">التعليم</h2>
+<textarea id="education"></textarea>
 
-<textarea id="education" placeholder="المؤهلات والشهادات التعليمية"></textarea>
+<h2 id="experienceTitle">الخبرات العملية</h2>
+<textarea id="experience"></textarea>
 
-<h2>الخبرات العملية</h2>
+<h2 id="skillsTitle">المهارات</h2>
+<textarea id="skills"></textarea>
 
-<textarea id="experience" placeholder="اكتب خبراتك العملية"></textarea>
-
-<h2>المهارات</h2>
-
-<textarea id="skills" placeholder="مثلاً: التواصل، العمل الجماعي، Excel"></textarea>
-
-<h2>اللغات</h2>
-
-<textarea id="languages" placeholder="مثلاً: العربية، الإنجليزية"></textarea>
-
-<button onclick="generateCV()">إنشاء السيرة الذاتية</button>
+<h2 id="languagesTitle">اللغات</h2>
+<textarea id="languages"></textarea>
 
 </div>
 
-<div id="preview">
-    <h2>معاينة السيرة الذاتية</h2>
-    <p>ستظهر سيرتك الذاتية هنا بعد إدخال المعلومات.</p>
+<div class="panel">
+<h2 id="templateTitle">اختر قالب السيرة الذاتية</h2>
+
+<div class="templates">
+<button class="template active" onclick="setTemplate('classic',this)">Classic</button>
+<button class="template" onclick="setTemplate('modern',this)">Modern</button>
+<button class="template" onclick="setTemplate('professional',this)">Professional</button>
+<button class="template" onclick="setTemplate('minimal',this)">Minimal</button>
+<button class="template" onclick="setTemplate('creative',this)">Creative</button>
 </div>
 
-<button class="no-print" onclick="window.print()">
-    تحميل السيرة الذاتية PDF
+</div>
+
+<button onclick="generateCV()" id="generateButton">
+إنشاء السيرة الذاتية
 </button>
 
 </div>
 
+<h2 id="previewTitle">معاينة السيرة الذاتية</h2>
+
+<div id="preview">
+<div class="resume classic">
+<h1>CVora</h1>
+<p>ستظهر سيرتك الذاتية هنا.</p>
+</div>
+</div>
+
+<button class="no-print" onclick="window.print()" id="pdfButton">
+تحميل PDF
+</button>
+
+</div>
+
+<footer>
+© 2026 CVora
+</footer>
+
 <script>
 
-function generateCV() {
+let language="ar";
+let template="classic";
 
-const fields = [
-"name", "email", "phone", "location",
-"summary", "education", "experience",
-"skills", "languages"
-];
+const translations={
+ar:{
+mainTitle:"أنشئ سيرتك الذاتية باحترافية",
+languageTitle:"لغة السيرة الذاتية",
+personalTitle:"المعلومات الشخصية",
+nameLabel:"الاسم الكامل",
+emailLabel:"البريد الإلكتروني",
+phoneLabel:"رقم الهاتف",
+locationLabel:"المدينة والدولة",
+jobLabel:"المسمى الوظيفي",
+summaryTitle:"النبذة الشخصية",
+educationTitle:"التعليم",
+experienceTitle:"الخبرات العملية",
+skillsTitle:"المهارات",
+languagesTitle:"اللغات",
+templateTitle:"اختر قالب السيرة الذاتية",
+generateButton:"إنشاء السيرة الذاتية",
+previewTitle:"معاينة السيرة الذاتية",
+pdfButton:"تحميل PDF",
+summary:"النبذة الشخصية",
+education:"التعليم",
+experience:"الخبرات العملية",
+skills:"المهارات",
+languages:"اللغات"
+},
+en:{
+mainTitle:"Create Your Professional Resume",
+languageTitle:"Resume Language",
+personalTitle:"Personal Information",
+nameLabel:"Full Name",
+emailLabel:"Email Address",
+phoneLabel:"Phone Number",
+locationLabel:"City and Country",
+jobLabel:"Job Title",
+summaryTitle:"Professional Summary",
+educationTitle:"Education",
+experienceTitle:"Work Experience",
+skillsTitle:"Skills",
+languagesTitle:"Languages",
+templateTitle:"Choose Your Resume Template",
+generateButton:"Generate Resume",
+previewTitle:"Resume Preview",
+pdfButton:"Download PDF",
+summary:"Professional Summary",
+education:"Education",
+experience:"Work Experience",
+skills:"Skills",
+languages:"Languages"
+}
+};
 
-const values = {};
+function setLanguage(lang){
 
-fields.forEach(id => {
-    values[id] = document.getElementById(id).value;
+language=lang;
+
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+
+Object.keys(translations[lang]).forEach(id=>{
+let el=document.getElementById(id);
+if(el) el.textContent=translations[lang][id];
 });
 
-if (!values.name.trim()) {
-    alert("يرجى إدخال الاسم الكامل");
-    return;
+document.getElementById("name").placeholder=
+lang==="ar"?"اسمك الكامل":"Your full name";
+
+document.getElementById("email").placeholder=
+"example@email.com";
+
+generateCV();
+
 }
 
-document.getElementById("preview").innerHTML = `
-<h1>${escapeHTML(values.name)}</h1>
-<p>${escapeHTML(values.email)} | ${escapeHTML(values.phone)}</p>
-<p>${escapeHTML(values.location)}</p>
+function setTemplate(type,button){
 
-<h2>النبذة الشخصية</h2>
-<p>${escapeHTML(values.summary)}</p>
+template=type;
 
-<h2>التعليم</h2>
-<p>${escapeHTML(values.education)}</p>
+document.querySelectorAll(".template").forEach(b=>{
+b.classList.remove("active");
+});
 
-<h2>الخبرات العملية</h2>
-<p>${escapeHTML(values.experience)}</p>
+button.classList.add("active");
 
-<h2>المهارات</h2>
-<p>${escapeHTML(values.skills)}</p>
+generateCV();
 
-<h2>اللغات</h2>
-<p>${escapeHTML(values.languages)}</p>
+}
+
+function escapeHTML(value){
+
+return value.replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[c];
+});
+
+}
+
+function generateCV(){
+
+const ids=[
+"name","email","phone","location",
+"job","summary","education",
+"experience","skills","languages"
+];
+
+let v={};
+
+ids.forEach(id=>{
+v[id]=escapeHTML(
+document.getElementById(id).value.trim()
+).replace(/\n/g,"<br>");
+});
+
+if(!v.name){
+document.getElementById("preview").innerHTML=
+'<div class="resume"><h1>CVora</h1><p>'+
+(language==="ar"?"أدخل اسمك لمعاينة سيرتك الذاتية.":"Enter your name to preview your resume.")+
+'</p></div>';
+return;
+}
+
+const t=translations[language];
+
+document.getElementById("preview").innerHTML=`
+
+<div class="resume ${template}" dir="${language==="ar"?"rtl":"ltr"}">
+
+<h1>${v.name}</h1>
+
+<h3>${v.job}</h3>
+
+<p class="contact">
+${v.email} ${v.phone} ${v.location}
+</p>
+
+<h2>${t.summary}</h2>
+<p>${v.summary}</p>
+
+<h2>${t.education}</h2>
+<p>${v.education}</p>
+
+<h2>${t.experience}</h2>
+<p>${v.experience}</p>
+
+<h2>${t.skills}</h2>
+<p>${v.skills}</p>
+
+<h2>${t.languages}</h2>
+<p>${v.languages}</p>
+
+</div>
 `;
 
 }
 
-function escapeHTML(text) {
-    return text.replace(/[&<>"']/g, function(char) {
-        return {
-            '&': '&amp;',
-            '<': '&lt;',
-            '>': '&gt;',
-            '"': '&quot;',
-            "'": '&#039;'
-        }[char];
-    });
-}
+document.querySelectorAll("input,textarea").forEach(el=>{
+el.addEventListener("input",generateCV);
+});
 
 </script>
 
 </body>
-</html>
+    </html>
