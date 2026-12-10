@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CVora - AI Resume Builder</title>
+<title>CVora | AI Resume Builder</title>
 
 <style>
 *{box-sizing:border-box}
@@ -24,9 +24,9 @@ align-items:center;
 }
 
 .logo{
-font-size:27px;
+font-size:30px;
 font-weight:bold;
-color:#9485ff;
+color:#9585ff;
 }
 
 .container{
@@ -39,13 +39,14 @@ h1{text-align:center;color:#a99cff}
 
 .panel{
 background:#151e32;
-padding:20px;
+padding:22px;
 border-radius:12px;
-margin-bottom:20px;
+margin:20px 0;
 }
 
 h2{
 color:#a99cff;
+font-size:20px;
 border-bottom:1px solid #39435b;
 padding-bottom:10px;
 }
@@ -57,7 +58,7 @@ margin-top:15px;
 
 input,textarea{
 width:100%;
-padding:12px;
+padding:13px;
 margin-top:7px;
 border-radius:7px;
 border:1px solid #39435b;
@@ -72,7 +73,7 @@ button{
 background:#7865f5;
 color:white;
 border:0;
-padding:13px 20px;
+padding:13px 18px;
 border-radius:8px;
 cursor:pointer;
 font-size:15px;
@@ -83,85 +84,176 @@ button:hover{opacity:.85}
 
 .templates{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(110px,1fr));
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
 gap:10px;
 }
 
 .template{
-background:#252f48;
-padding:17px 5px;
-text-align:center;
+background:#26334c;
+padding:18px 8px;
 border:2px solid transparent;
-border-radius:9px;
 }
 
-.template.active{border-color:#9485ff}
+.template.active{border-color:#a99cff}
 
 #preview{
-background:white;
-color:#222;
-margin-top:25px;
-min-height:500px;
-border-radius:5px;
-overflow:hidden;
+background:#e5e7eb;
+padding:20px;
+margin-top:20px;
+border-radius:8px;
+overflow:auto;
 }
 
 .resume{
 background:white;
-color:#222;
-min-height:500px;
-padding:35px;
+color:#252525;
+max-width:850px;
+min-height:750px;
+margin:auto;
+padding:45px;
 font-family:Arial,sans-serif;
+line-height:1.7;
+box-shadow:0 3px 15px #0002;
 }
 
 .resume h1{
-color:#273653;
 text-align:inherit;
-font-size:28px;
-margin-bottom:8px;
+font-size:30px;
+margin:0;
 }
 
 .resume h2{
-color:#455b82;
 font-size:17px;
-border-bottom:1px solid #ddd;
 margin-top:25px;
 padding-bottom:7px;
 }
 
 .resume p{
 white-space:pre-line;
-line-height:1.7;
+overflow-wrap:anywhere;
 }
 
-.resume .contact{
+.contact{
 color:#666;
 font-size:13px;
 }
 
-.modern{
-border-top:12px solid #7865f5;
+.job-title{
+font-size:17px;
+margin:5px 0;
 }
+
+/* CLASSIC */
+
+.classic{
+font-family:Georgia,serif;
+border-top:8px solid #333;
+}
+
+.classic h1{color:#222}
+
+.classic h2{
+color:#333;
+border-bottom:1px solid #999;
+}
+
+/* MODERN */
+
+.modern{
+padding:0;
+display:grid;
+grid-template-columns:32% 68%;
+direction:ltr;
+}
+
+.modern .sidebar{
+background:#243653;
+color:white;
+padding:30px 20px;
+}
+
+.modern .main-content{
+padding:35px 25px;
+direction:inherit;
+}
+
+.modern .sidebar h1{
+color:white;
+font-size:25px;
+}
+
+.modern .sidebar h2{
+color:#c9c2ff;
+border-bottom:1px solid #71809b;
+}
+
+.modern .sidebar p{font-size:13px}
+
+.modern .main-content h2{
+color:#6655cb;
+border-bottom:2px solid #ddd;
+}
+
+/* PROFESSIONAL */
 
 .professional{
-border-right:12px solid #263b59;
+border-top:15px solid #1d3557;
+padding:45px;
 }
+
+.professional h1{
+color:#1d3557;
+font-size:35px;
+}
+
+.professional h2{
+background:#edf1f6;
+color:#1d3557;
+padding:9px;
+border-right:4px solid #1d3557;
+}
+
+/* MINIMAL */
 
 .minimal{
-padding:55px;
+padding:65px;
+font-family:Arial,sans-serif;
 }
+
+.minimal h1{
+font-size:38px;
+font-weight:400;
+color:#222;
+}
+
+.minimal h2{
+color:#555;
+font-size:15px;
+border-bottom:1px solid #ddd;
+letter-spacing:1px;
+}
+
+.minimal .contact{color:#888}
+
+/* CREATIVE */
 
 .creative{
-border-top:15px solid #d28a52;
+border-top:15px solid #d17b45;
+background:#fffdf9;
+padding:40px;
 }
 
-.creative h1{color:#a75e32}
-
-.classic h1{
-color:#222;
-border-bottom:2px solid #444;
-padding-bottom:12px;
+.creative h1{
+color:#a6532e;
+font-size:36px;
 }
+
+.creative h2{
+color:#a6532e;
+border-bottom:2px solid #e9c7ae;
+}
+
+.creative .job-title{color:#c17a50}
 
 footer{
 text-align:center;
@@ -169,12 +261,53 @@ padding:25px;
 color:#8992a8;
 }
 
+@media(max-width:600px){
+.resume{
+padding:20px;
+min-height:500px;
+}
+
+.modern{
+grid-template-columns:35% 65%;
+}
+
+.modern .sidebar,
+.modern .main-content{
+padding:12px 9px;
+}
+
+.modern .sidebar h1{font-size:19px}
+}
+
+@page{
+size:A4;
+margin:0;
+}
+
 @media print{
 body{background:white}
-header,.editor,.no-print,footer{display:none!important}
-.container{padding:0;margin:0}
-#preview{margin:0;border:0}
-.resume{min-height:100vh}
+
+header,.editor,.no-print,footer{
+display:none!important;
+}
+
+.container{
+padding:0;
+margin:0;
+max-width:none;
+}
+
+#preview{
+padding:0;
+margin:0;
+background:white;
+}
+
+.resume{
+box-shadow:none;
+max-width:none;
+margin:0;
+}
 }
 </style>
 </head>
@@ -183,7 +316,7 @@ header,.editor,.no-print,footer{display:none!important}
 
 <header>
 <div class="logo">CVora</div>
-<div>Resume Builder</div>
+<div>AI Resume Builder</div>
 </header>
 
 <div class="container">
@@ -199,6 +332,7 @@ header,.editor,.no-print,footer{display:none!important}
 </div>
 
 <div class="panel">
+
 <h2 id="personalTitle">المعلومات الشخصية</h2>
 
 <label id="nameLabel">الاسم الكامل</label>
@@ -234,16 +368,36 @@ header,.editor,.no-print,footer{display:none!important}
 </div>
 
 <div class="panel">
-<h2 id="templateTitle">اختر قالب السيرة الذاتية</h2>
+<h2 id="templateTitle">اختر تصميم سيرتك الذاتية</h2>
 
 <div class="templates">
-<button class="template active" onclick="setTemplate('classic',this)">Classic</button>
-<button class="template" onclick="setTemplate('modern',this)">Modern</button>
-<button class="template" onclick="setTemplate('professional',this)">Professional</button>
-<button class="template" onclick="setTemplate('minimal',this)">Minimal</button>
-<button class="template" onclick="setTemplate('creative',this)">Creative</button>
-</div>
 
+<button class="template active"
+onclick="setTemplate('classic',this)">
+Classic<br>كلاسيكي
+</button>
+
+<button class="template"
+onclick="setTemplate('modern',this)">
+Modern<br>عصري
+</button>
+
+<button class="template"
+onclick="setTemplate('professional',this)">
+Professional<br>احترافي
+</button>
+
+<button class="template"
+onclick="setTemplate('minimal',this)">
+Minimal<br>بسيط
+</button>
+
+<button class="template"
+onclick="setTemplate('creative',this)">
+Creative<br>إبداعي
+</button>
+
+</div>
 </div>
 
 <button onclick="generateCV()" id="generateButton">
@@ -267,9 +421,7 @@ header,.editor,.no-print,footer{display:none!important}
 
 </div>
 
-<footer>
-© 2026 CVora
-</footer>
+<footer>© 2026 CVora</footer>
 
 <script>
 
@@ -277,6 +429,7 @@ let language="ar";
 let template="classic";
 
 const translations={
+
 ar:{
 mainTitle:"أنشئ سيرتك الذاتية باحترافية",
 languageTitle:"لغة السيرة الذاتية",
@@ -291,7 +444,7 @@ educationTitle:"التعليم",
 experienceTitle:"الخبرات العملية",
 skillsTitle:"المهارات",
 languagesTitle:"اللغات",
-templateTitle:"اختر قالب السيرة الذاتية",
+templateTitle:"اختر تصميم سيرتك الذاتية",
 generateButton:"إنشاء السيرة الذاتية",
 previewTitle:"معاينة السيرة الذاتية",
 pdfButton:"تحميل PDF",
@@ -301,6 +454,7 @@ experience:"الخبرات العملية",
 skills:"المهارات",
 languages:"اللغات"
 },
+
 en:{
 mainTitle:"Create Your Professional Resume",
 languageTitle:"Resume Language",
@@ -315,7 +469,7 @@ educationTitle:"Education",
 experienceTitle:"Work Experience",
 skillsTitle:"Skills",
 languagesTitle:"Languages",
-templateTitle:"Choose Your Resume Template",
+templateTitle:"Choose Your Resume Design",
 generateButton:"Generate Resume",
 previewTitle:"Resume Preview",
 pdfButton:"Download PDF",
@@ -325,6 +479,7 @@ experience:"Work Experience",
 skills:"Skills",
 languages:"Languages"
 }
+
 };
 
 function setLanguage(lang){
@@ -332,114 +487,12 @@ function setLanguage(lang){
 language=lang;
 
 document.documentElement.lang=lang;
-document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+document.documentElement.dir=
+lang==="ar"?"rtl":"ltr";
 
 Object.keys(translations[lang]).forEach(id=>{
+
 let el=document.getElementById(id);
-if(el) el.textContent=translations[lang][id];
-});
 
-document.getElementById("name").placeholder=
-lang==="ar"?"اسمك الكامل":"Your full name";
-
-document.getElementById("email").placeholder=
-"example@email.com";
-
-generateCV();
-
-}
-
-function setTemplate(type,button){
-
-template=type;
-
-document.querySelectorAll(".template").forEach(b=>{
-b.classList.remove("active");
-});
-
-button.classList.add("active");
-
-generateCV();
-
-}
-
-function escapeHTML(value){
-
-return value.replace(/[&<>"']/g,function(c){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[c];
-});
-
-}
-
-function generateCV(){
-
-const ids=[
-"name","email","phone","location",
-"job","summary","education",
-"experience","skills","languages"
-];
-
-let v={};
-
-ids.forEach(id=>{
-v[id]=escapeHTML(
-document.getElementById(id).value.trim()
-).replace(/\n/g,"<br>");
-});
-
-if(!v.name){
-document.getElementById("preview").innerHTML=
-'<div class="resume"><h1>CVora</h1><p>'+
-(language==="ar"?"أدخل اسمك لمعاينة سيرتك الذاتية.":"Enter your name to preview your resume.")+
-'</p></div>';
-return;
-}
-
-const t=translations[language];
-
-document.getElementById("preview").innerHTML=`
-
-<div class="resume ${template}" dir="${language==="ar"?"rtl":"ltr"}">
-
-<h1>${v.name}</h1>
-
-<h3>${v.job}</h3>
-
-<p class="contact">
-${v.email} ${v.phone} ${v.location}
-</p>
-
-<h2>${t.summary}</h2>
-<p>${v.summary}</p>
-
-<h2>${t.education}</h2>
-<p>${v.education}</p>
-
-<h2>${t.experience}</h2>
-<p>${v.experience}</p>
-
-<h2>${t.skills}</h2>
-<p>${v.skills}</p>
-
-<h2>${t.languages}</h2>
-<p>${v.languages}</p>
-
-</div>
-`;
-
-}
-
-document.querySelectorAll("input,textarea").forEach(el=>{
-el.addEventListener("input",generateCV);
-});
-
-</script>
-
-</body>
-    </html>
+if(el){
+el
